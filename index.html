@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+  <!-- Segurança: impede que a página seja carregada em iframes -->
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <!-- Segurança: força HTTPS -->
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+ 
+  <title>Loja</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+ 
+  <!-- =============================================
+       NAVBAR PRINCIPAL
+       Duas fileiras:
+       1. Logo | Input de pesquisa | (ações futuras)
+       2. Filtros de categoria
+       ============================================= -->
+  <header class="navbar">
+ 
+    <!-- FILEIRA 1: logo + pesquisa -->
+    <div class="navbar-topo">
+ 
+      <!-- Logo — canto esquerdo -->
+      <div class="navbar-logo">
+        <img src="img/logo.png" alt="Logo da loja" class="logo-img">
+      </div>
+ 
+      <!-- Input de pesquisa — centro -->
+      <div class="navbar-search">
+        <input
+          type="search"
+          id="inputPesquisa"
+          class="search-input"
+          placeholder="O que você procura?"
+          autocomplete="off"
+          maxlength="100"
+          aria-label="Pesquisar produtos"
+        >
+        <span class="search-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+      </div>
+ 
+      <!-- Ações futuras (carrinho, perfil...) -->
+      <div class="navbar-actions"></div>
+ 
+    </div>
+ 
+    <!-- FILEIRA 2: categorias/filtros -->
+    <nav class="navbar-categorias" aria-label="Filtrar por categoria">
+ 
+      <!-- "Todos" selecionado por padrão — JS adiciona/remove classe .ativo -->
+      <button class="categoria-btn ativo" data-categoria="todos">
+        Todos
+      </button>
+      <button class="categoria-btn" data-categoria="masculino">
+        Masculino
+      </button>
+      <button class="categoria-btn" data-categoria="feminino">
+        Feminino
+      </button>
+      <button class="categoria-btn" data-categoria="infantil">
+        Infantil
+      </button>
+      <button class="categoria-btn" data-categoria="tenis">
+        Tênis
+      </button>
+      <button class="categoria-btn" data-categoria="chuteiras">
+        Chuteiras
+      </button>
+      <button class="categoria-btn" data-categoria="ofertas">
+        🔥 Ofertas
+      </button>
+ 
+    </nav>
+ 
+  </header>
+ 
+  <!-- =============================================
+       BANNER DE PROMOÇÃO (carrossel)
+       O JS insere os banners aqui.
+       O dono cadastra as imagens no painel.
+       ============================================= -->
+  <section class="banner-section" aria-label="Banners promocionais">
+ 
+    <!-- Faixa de banners — rola horizontalmente -->
+    <div class="banner-track" id="bannerTrack">
+      <!-- Banners gerados pelo JS:
+           <div class="banner-item">
+             <img src="..." alt="Promoção">
+           </div>
+      -->
+    </div>
+ 
+    <!-- Indicadores de ponto (gerados pelo JS) -->
+    <div class="banner-dots" id="bannerDots"></div>
+ 
+  </section>
+ 
+  <!-- =============================================
+       ÁREA PRINCIPAL — CATÁLOGO
+       O JS gera os cards e a paginação aqui.
+       ============================================= -->
+  <main class="catalogo" id="catalogo">
+ 
+    <!-- Loading enquanto o JS busca os produtos -->
+    <p class="catalogo-loading" id="loadingMsg">Carregando produtos...</p>
+ 
+    <!-- Grid de produtos — JS insere os cards -->
+    <div class="produtos-grid" id="produtosGrid"></div>
+ 
+    <!-- Paginação — JS insere os botões -->
+    <div class="paginacao" id="paginacao"></div>
+ 
+  </main>
+ 
+  <!-- =============================================
+       FOOTER
+       Informações institucionais da loja.
+       Sem botões, só texto e ícones.
+       ============================================= -->
+  <footer class="footer">
+ 
+    <div class="footer-grid">
+ 
+      <!-- Compra segura -->
+      <div class="footer-item">
+        <span class="footer-icone" aria-hidden="true">🔒</span>
+        <strong class="footer-titulo">Compra Segura</strong>
+        <p class="footer-desc">Seus dados protegidos em todas as etapas da compra.</p>
+      </div>
+ 
+      <!-- Atendimento WhatsApp -->
+      <div class="footer-item">
+        <span class="footer-icone" aria-hidden="true">💬</span>
+        <strong class="footer-titulo">Atendimento via WhatsApp</strong>
+        <p class="footer-desc">Fale direto com a gente. Respondemos rápido!</p>
+      </div>
+ 
+      <!-- Envio nacional -->
+      <div class="footer-item">
+        <span class="footer-icone" aria-hidden="true">🚚</span>
+        <strong class="footer-titulo">Envio para Todo o Brasil</strong>
+        <p class="footer-desc">Entregamos em qualquer cidade do país.</p>
+      </div>
+ 
+    </div>
+ 
+    <!-- Rodapé inferior -->
+    <p class="footer-copy">© 2025 G11 Outlet. Todos os direitos reservados.</p>
+ 
+  </footer>
+ 
+  <!-- =============================================
+       SCRIPTS
+       ============================================= -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="index.js"></script>
+ 
+</body>
+</html>
+ 
