@@ -1,4 +1,4 @@
-# iCenter - Plataforma de Loja de iPhones
+# Plataforma de Loja de iPhones
 
 Plataforma web para gerenciamento e apresentação de produtos de uma loja de iPhones.
 
